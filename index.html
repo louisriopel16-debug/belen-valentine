@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Belen 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #ff9acb, #ffc3e6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 50px;
+    max-width: 90%;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 40px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 0 20px;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #00d26a;
+}
+
+#noBtn {
+    background: #ff3b3b;
+}
+
+.message {
+    font-size: 28px;
+    padding: 20px;
+    line-height: 1.6;
+    animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>
+    Belen, my vida 💖<br>
+    Will you be my Valentine?
+</h1>
+
+<div>
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+// Play music on first click
+document.body.addEventListener("click", () => {
+    music.play().catch(() => {});
+}, { once: true });
+
+// Make the No button dodge the cursor
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 140);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Show the message and hearts on Yes click
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <h1>😍💖 YAYYYYY 💖😍</h1>
+        <div class="message">
+            Belen, I love how you talk to me, how your laugh brightens my day, and your smile makes everything magical. 
+            You’re my mi amor, my vida, and te amo more than words can say. 
+            I love how your presence inspires me, your kindness melts my heart, and every little thing about you is beautiful. 
+            You are my sunshine, my joy, and my deliciosa por siempre 😌💘
+        </div>
+    `;
+    startHearts();
+});
+
+function startHearts() {
+    for (let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        heart.style.animationDuration = (2 + Math.random() * 4) + "s";
+        heart.style.opacity = Math.random();
+        heart.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
